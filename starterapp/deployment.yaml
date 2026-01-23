@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopping-deployment
+spec:
+  replicas: 2 #Number of copies
+  selector:
+    matchLabels:
+      app: shopping-list
+  template:
+    metadata:
+      labels:
+        app: shopping-list
+    spec:
+      containers:
+        - name: shopping-container
+          image: simple-app:v1 # Name of the image
+          ports:
+          - containerPort: 9082
+          env:
+          - name: SERVER_PORT
+            value: "9082"
+          - name: SPRING_DATASOURCE_URL
+            value: "jdbc:postgresql://postgres-service:5432/postgres"
+          - name: SPRING_DATASOURCE_USERNAME
+            value: "postgres"
+          - name: SPRING_DATASOURCE_PASSWORD
+            value: "mysecretpassword"
